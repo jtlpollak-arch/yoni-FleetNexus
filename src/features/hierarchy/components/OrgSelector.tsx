@@ -10,7 +10,11 @@ export const OrgSelector = () => {
 
   useEffect(() => {
     fetchOrganizations()
-      .then(setOrgs)
+      .then((data) => {
+        console.log('נתונים שהתקבלו מה-API:', data);
+        setOrgs(data);
+      })
+      .catch((err) => console.error('שגיאה בשליפה:', err))
       .finally(() => setLoading(false));
   }, []);
 
@@ -23,7 +27,7 @@ export const OrgSelector = () => {
         {orgs.map((org) => (
           <button 
             key={org.id} 
-            onClick={() => setSelectedOrgId(org.id)}
+            onClick={() => setSelectedOrgId(org.id, org.name)}
             style={{ padding: '10px 20px', cursor: 'pointer' }}
           >
             {org.name}

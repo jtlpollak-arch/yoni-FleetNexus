@@ -27,7 +27,7 @@ export const BuildingSelector = ({ orgId }: BuildingSelectorProps) => {
         {buildings.map((building) => (
           <button 
             key={building.id} 
-            onClick={() => setSelectedBuildingId(building.id)}
+            onClick={() => setSelectedBuildingId(building.id, building.name)}
             style={{ padding: '10px 20px', cursor: 'pointer', background: '#444', color: '#fff', border: 'none', borderRadius: '4px' }}
           >
             {building.name}

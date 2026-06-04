@@ -1,22 +1,33 @@
 import type { Entity } from '../types';
+import { calculateFleetStats } from '../utils';
 
-interface DashboardProps {
-  entities: Entity[];
-}
-
-export const FloorDashboard = ({ entities }: DashboardProps) => {
-  const activeCount = entities.filter(e => e.current_state.status === 'active').length;
-  const batterySum = entities.reduce((acc, curr) => acc + (curr.current_state.battery || 0), 0);
-  const avgBattery = entities.length > 0 ? Math.round(batterySum / entities.length) : 0;
+export const FloorDashboard = ({ entities }: { entities: Entity[] }) => {
+  const { total, active, avgBattery } = calculateFleetStats(entities);
 
   return (
     <div style={{ 
-      display: 'flex', gap: '20px', padding: '15px', 
-      background: '#1a1a1a', color: '#fff', borderRadius: '8px', marginBottom: '10px' 
+      display: 'flex', 
+      justifyContent: 'space-around', 
+      padding: '20px', 
+      background: 'linear-gradient(135deg, #2c3e50 0%, #000000 100%)', // שיפוע כהה
+      color: '#fff', 
+      borderRadius: '12px', 
+      marginBottom: '20px', 
+      border: '1px solid #34495e',
+      boxShadow: '0 4px 6px rgba(0,0,0,0.3)' // צל להפרדה מהרקע
     }}>
-      <div>סה"כ רובוטים: <strong>{entities.length}</strong></div>
-      <div>פעילים: <strong style={{ color: '#00ff00' }}>{activeCount}</strong></div>
-      <div>סוללה ממוצעת: <strong>{avgBattery}%</strong></div>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: '0.8rem', color: '#bdc3c7' }}>סה"כ ישויות</div>
+        <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{total}</div>
+      </div>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: '0.8rem', color: '#bdc3c7' }}>פעילים</div>
+        <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#2ecc71' }}>{active}</div>
+      </div>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: '0.8rem', color: '#bdc3c7' }}>ממוצע סוללה</div>
+        <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>{avgBattery}%</div>
+      </div>
     </div>
   );
 };

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigation } from '../../../context/NavigationContext';
 import { Map } from './Map';
+import { FloorDashboard } from './FloorDashboard'; // ייבוא הקומפוננטה החדשה
 import { fetchEntitiesByFloor } from '../api';
 import type { Entity } from '../types';
-import { FloorDashboard } from './FloorDashboard';
 
 export const MapContainer = () => {
   const { selectedFloorId } = useNavigation();
@@ -12,7 +12,6 @@ export const MapContainer = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   useEffect(() => {
-    // איפוס המצב כשמחליפים קומה
     setSelectedId(null);
     
     if (!selectedFloorId) {
@@ -30,9 +29,11 @@ export const MapContainer = () => {
   if (!selectedFloorId) return <div>אנא בחר קומה כדי להציג את המפה.</div>;
 
   return (
-    <div style={{ width: '100%', padding: '10px' }}>
+    <div style={{ width: '100%', maxWidth: '800px', margin: '0 auto' }}>
+      {/* כאן הוספנו את ה-Dashboard */}
       <FloorDashboard entities={entities} />
-      <div style={{ width: '100%', height: '600px', border: '1px solid #ccc' }}>
+      
+      <div style={{ width: '100%', height: '600px', border: '1px solid #ccc', position: 'relative' }}>
         <Map 
           entities={entities} 
           selectedId={selectedId} 

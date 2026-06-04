@@ -27,7 +27,7 @@ export const FloorSelector = ({ buildingId }: FloorSelectorProps) => {
         {floors.map((floor) => (
           <button 
             key={floor.id} 
-            onClick={() => setSelectedFloorId(floor.id)}
+            onClick={() => setSelectedFloorId(floor.id, floor.name)}
             style={{ padding: '10px 20px', cursor: 'pointer' }}
           >
             קומה {floor.floor_number}
